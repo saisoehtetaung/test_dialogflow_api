@@ -35,4 +35,15 @@ return [
         ],
     ],
 
+    'google_dialogflow' => [
+        'project_id' => env('GOOGLE_CLOUD_PROJECT_ID'),
+        'quota_project' => env('GOOGLE_CLOUD_QUOTA_PROJECT', env('GOOGLE_CLOUD_PROJECT_ID')),
+        'location' => env('GOOGLE_DIALOGFLOW_LOCATION', 'global'),
+        'agent_id' => env('GOOGLE_DIALOGFLOW_AGENT_ID'),
+        'language_code' => env('GOOGLE_DIALOGFLOW_LANGUAGE_CODE', 'en'),
+        'tool_secret' => env('DIALOGFLOW_TOOL_SECRET'),
+        'playbook_id' => env('GOOGLE_DIALOGFLOW_PLAYBOOK_ID'),
+        'timeout_seconds' => (int) env('GOOGLE_DIALOGFLOW_TIMEOUT_SECONDS', 90),
+    ],
+
 ];

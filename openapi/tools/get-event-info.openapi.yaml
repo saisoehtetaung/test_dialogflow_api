@@ -1,0 +1,65 @@
+openapi: 3.0.3
+info:
+  title: Get Event Info
+  description: >
+    Returns factual details about the current event (name, venue, start/end dates, description).
+    Use session_key from $session.params.df_session_key — never guess session_key or event_id.
+  version: 1.0.0
+servers:
+  - url: https://doozy-dribble-sandal.ngrok-free.dev
+    description: Public HTTPS base URL (replace with APP_URL)
+paths:
+  /api/tools/sessions/{session_key}/info:
+    get:
+      operationId: getEventInfo
+      summary: Get Event Info
+      description: >
+        Fetch event details for the current QA chat session.
+        session_key MUST be exactly $session.params.df_session_key (e.g. reg-4).
+        Never use event IDs from user messages.
+      parameters:
+        - name: session_key
+          in: path
+          required: true
+          schema:
+            type: string
+          description: QA session key from $session.params.df_session_key
+      responses:
+        '200':
+          description: Event information
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventInfo'
+components:
+  securitySchemes:
+    DialogflowToolSecret:
+      type: apiKey
+      in: header
+      name: X-Dialogflow-Tool-Secret
+  schemas:
+    EventInfo:
+      type: object
+      properties:
+        event_id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        venue:
+          type: string
+          nullable: true
+        starts_at:
+          type: string
+          format: date-time
+          nullable: true
+        ends_at:
+          type: string
+          format: date-time
+          nullable: true
+        description:
+          type: string
+          nullable: true
+security:
+  - DialogflowToolSecret: []

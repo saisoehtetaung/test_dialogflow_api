@@ -1,0 +1,67 @@
+openapi: 3.0.3
+info:
+  title: List All Booths
+  description: >
+    Returns the full exhibitor booth directory for the current event session.
+    Use session_key from $session.params.df_session_key — never guess session_key or event_id.
+  version: 1.0.0
+servers:
+  - url: https://doozy-dribble-sandal.ngrok-free.dev
+    description: Public HTTPS base URL (replace with APP_URL)
+paths:
+  /api/tools/sessions/{session_key}/booths:
+    get:
+      operationId: listBooths
+      summary: List All Booths
+      description: >
+        List every booth for the current QA session event.
+        session_key MUST be exactly $session.params.df_session_key.
+        Use when the user wants the full booth directory, not a single booth lookup.
+      parameters:
+        - name: session_key
+          in: path
+          required: true
+          schema:
+            type: string
+          description: QA session key from $session.params.df_session_key
+      responses:
+        '200':
+          description: Booth list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BoothListResponse'
+components:
+  securitySchemes:
+    DialogflowToolSecret:
+      type: apiKey
+      in: header
+      name: X-Dialogflow-Tool-Secret
+  schemas:
+    Booth:
+      type: object
+      properties:
+        event_id:
+          type: integer
+        name:
+          type: string
+        code:
+          type: string
+          nullable: true
+        floor_zone:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+    BoothListResponse:
+      type: object
+      properties:
+        event_id:
+          type: integer
+        booths:
+          type: array
+          items:
+            $ref: '#/components/schemas/Booth'
+security:
+  - DialogflowToolSecret: []

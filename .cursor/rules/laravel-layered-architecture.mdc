@@ -1,0 +1,22 @@
+---
+description: Controller / Service / Dao layer conventions for this Laravel app
+globs: app/**/*.php
+alwaysApply: false
+---
+
+# Layered Architecture
+
+| Layer | Role | Location |
+|-------|------|----------|
+| Controller | HTTP validation, session, JSON/view response only | `app/Http/Controllers/` |
+| Service | Business logic, orchestration | `app/Services/` |
+| Dao | DB queries and external API calls | `app/Dao/` |
+
+## Rules
+
+- Controllers must not call Eloquent or HTTP clients directly; delegate to Services.
+- Services orchestrate Daos and other Services; avoid HTTP/Request objects in Services when possible (pass primitives/DTOs).
+- Daos own one data source (one model or one external API).
+- Shared Google ADC auth lives in `GoogleAuthDao`; do not duplicate token logic.
+- Reuse `HandlesConciergeErrors` for Dialogflow-related controller error mapping.
+- Add inline comments only for non-obvious logic (auth quota project, URL regional vs global, response parsing fallbacks).

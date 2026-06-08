@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: Get Visitor Profile
+  description: >
+    Returns visitor registration profile (name, occupation) and recent chat history
+    for proactive event/booth survey flow. Survey questions must be about the current
+    event and booths only — never personal or demographic questions.
+    Use session_key from $session.params.df_session_key — never guess session_key.
+  version: 1.0.0
+servers:
+  - url: https://doozy-dribble-sandal.ngrok-free.dev
+    description: Public HTTPS base URL (replace with APP_URL)
+paths:
+  /api/tools/sessions/{session_key}/visitor:
+    get:
+      operationId: getVisitorProfile
+      summary: Get Visitor Profile
+      description: >
+        Fetch visitor profile and recent conversation history for the current QA chat session.
+        Call on __conversation_start__ and when deciding the next event/booth survey question.
+        session_key MUST be exactly $session.params.df_session_key (e.g. reg-4).
+      parameters:
+        - name: session_key
+          in: path
+          required: true
+          schema:
+            type: string
+          description: QA session key from $session.params.df_session_key
+      responses:
+        '200':
+          description: Visitor profile and conversation context
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VisitorProfile'
+components:
+  securitySchemes:
+    DialogflowToolSecret:
+      type: apiKey
+      in: header
+      name: X-Dialogflow-Tool-Secret
+  schemas:
+    VisitorProfile:
+      type: object
+      properties:
+        visitor:
+          type: object
+          properties:
+            name:
+              type: string
+            occupation:
+              type: string
+        event:
+          type: object
+          properties:
+            event_id:
+              type: integer
+            name:
+              type: string
+            slug:
+              type: string
+        recent_messages:
+          type: array
+          items:
+            type: object
+            properties:
+              role:
+                type: string
+                enum: [user, agent]
+              content:
+                type: string
+        message_count:
+          type: integer
+        is_new_conversation:
+          type: boolean
+security:
+  - DialogflowToolSecret: []

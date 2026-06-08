@@ -1,0 +1,77 @@
+openapi: 3.0.3
+info:
+  title: Search Booth
+  description: >
+    Search booths in the current event session by company name, booth code, floor zone, or keyword.
+    Use session_key from $session.params.df_session_key — never guess session_key or event_id.
+  version: 1.0.0
+servers:
+  - url: https://doozy-dribble-sandal.ngrok-free.dev
+    description: Public HTTPS base URL (replace with APP_URL)
+paths:
+  /api/tools/sessions/{session_key}/booths/search:
+    get:
+      operationId: searchBooth
+      summary: Search Booth
+      description: >
+        Find matching booths for the current QA session event.
+        session_key MUST be exactly $session.params.df_session_key.
+        Pass booth name or keyword as query.
+      parameters:
+        - name: session_key
+          in: path
+          required: true
+          schema:
+            type: string
+          description: QA session key from $session.params.df_session_key
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Booth name, company name, code, or keyword to search
+      responses:
+        '200':
+          description: Matching booths
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BoothSearchResponse'
+components:
+  securitySchemes:
+    DialogflowToolSecret:
+      type: apiKey
+      in: header
+      name: X-Dialogflow-Tool-Secret
+  schemas:
+    Booth:
+      type: object
+      properties:
+        event_id:
+          type: integer
+        name:
+          type: string
+        code:
+          type: string
+          nullable: true
+        floor_zone:
+          type: string
+          nullable: true
+        description:
+          type: string
+          nullable: true
+    BoothSearchResponse:
+      type: object
+      properties:
+        event_id:
+          type: integer
+        query:
+          type: string
+        count:
+          type: integer
+        booths:
+          type: array
+          items:
+            $ref: '#/components/schemas/Booth'
+security:
+  - DialogflowToolSecret: []

@@ -1,0 +1,21 @@
+---
+description: Agent သည် user ကို မြန်မာဘာသာဖြင့် ဖြေကြားရမည်
+alwaysApply: true
+---
+
+# Myanmar Language Responses
+
+- User-facing chat replies, explanations, summaries, and documentation **must be written in Burmese (Myanmar)**.
+- Code identifiers (class names, variables, routes, env keys) stay in English.
+- Inline code comments may use Burmese when explaining non-obvious business or integration logic.
+- API JSON field names and user-visible API error strings remain in English unless the product explicitly localizes them.
+
+## Example
+
+```
+// ✅ GOOD (user-facing)
+Dialogflow CX agent ကို `.env` ထဲမှာ `GOOGLE_DIALOGFLOW_AGENT_ID` ထည့်ပြီး test လုပ်ပါ။
+
+// ❌ BAD (user-facing English when Burmese was requested)
+Set GOOGLE_DIALOGFLOW_AGENT_ID in .env and test the endpoint.
+```
