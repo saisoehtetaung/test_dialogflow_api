@@ -6,8 +6,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const askUrl = root.dataset.askUrl;
     const startUrl = root.dataset.startUrl;
+    const analyzeUrl = root.dataset.analyzeUrl;
+    const sessionId = root.dataset.sessionId;
 
     const form = document.getElementById('qa-form');
+    const analyzeBtn = document.getElementById('qa-analyze-intent');
+    const intentResultEl = document.getElementById('qa-intent-result');
     const input = document.getElementById('qa-input');
     const submitBtn = document.getElementById('qa-submit');
     const messagesEl = document.getElementById('qa-messages');
@@ -87,6 +91,36 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         }
     };
+
+    if (analyzeBtn && analyzeUrl && sessionId) {
+        analyzeBtn.addEventListener('click', async () => {
+            hideError();
+            analyzeBtn.disabled = true;
+            if (intentResultEl) {
+                intentResultEl.classList.remove('hidden');
+                intentResultEl.textContent = 'Analyzing intent with Gemini...';
+            }
+
+            try {
+                const data = await postJson(analyzeUrl, { session_id: sessionId });
+
+                if (intentResultEl) {
+                    const summary = (data.overall_summary || '').trim();
+                    const purpose = (data.visit_purpose || '').trim();
+                    intentResultEl.textContent = summary || purpose || 'Intent analysis completed.';
+                    intentResultEl.title = JSON.stringify(data, null, 2);
+                }
+            } catch (err) {
+                if (intentResultEl) {
+                    intentResultEl.classList.add('hidden');
+                    intentResultEl.textContent = '';
+                }
+                showError(err.message || 'Intent analysis failed.');
+            } finally {
+                analyzeBtn.disabled = false;
+            }
+        });
+    }
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();

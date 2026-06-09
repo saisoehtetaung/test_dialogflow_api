@@ -35,6 +35,12 @@ return [
         ],
     ],
 
+    'google_gemini' => [
+        'api_key' => env('GOOGLE_GEMINI_API_KEY'),
+        'model' => env('GOOGLE_GEMINI_MODEL', 'gemini-1.5-flash'),
+        'timeout_seconds' => (int) env('GOOGLE_GEMINI_TIMEOUT_SECONDS', 60),
+    ],
+
     'google_dialogflow' => [
         'project_id' => env('GOOGLE_CLOUD_PROJECT_ID'),
         'quota_project' => env('GOOGLE_CLOUD_QUOTA_PROJECT', env('GOOGLE_CLOUD_PROJECT_ID')),
