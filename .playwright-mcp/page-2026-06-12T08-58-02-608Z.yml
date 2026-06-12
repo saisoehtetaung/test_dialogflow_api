@@ -1,0 +1,48 @@
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - link "Laravel" [ref=e5] [cursor=pointer]:
+      - /url: http://localhost:8000/admin
+    - navigation [ref=e6]:
+      - link "Home" [ref=e7] [cursor=pointer]:
+        - /url: http://localhost:8000
+      - link "Dashboard" [ref=e8] [cursor=pointer]:
+        - /url: http://localhost:8000/admin
+      - link "Events" [ref=e9] [cursor=pointer]:
+        - /url: http://localhost:8000/admin/events
+      - link "Booths" [ref=e10] [cursor=pointer]:
+        - /url: http://localhost:8000/admin/booths
+      - link "Form Fields" [ref=e11] [cursor=pointer]:
+        - /url: http://localhost:8000/admin/form-fields
+      - link "Public registration ↗" [ref=e12] [cursor=pointer]:
+        - /url: http://localhost:8000/register
+  - generic [ref=e13]:
+    - banner [ref=e14]:
+      - heading "Dashboard" [level=1] [ref=e15]
+      - generic [ref=e16]:
+        - link "Home" [ref=e17] [cursor=pointer]:
+          - /url: http://localhost:8000
+        - link "View public form ↗" [ref=e18] [cursor=pointer]:
+          - /url: http://localhost:8000/register
+    - main [ref=e19]:
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - paragraph [ref=e22]: Events
+          - paragraph [ref=e23]: "1"
+          - link "Manage →" [ref=e24] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/events
+        - generic [ref=e25]:
+          - paragraph [ref=e26]: Booths
+          - paragraph [ref=e27]: "4"
+          - link "Manage →" [ref=e28] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/booths
+        - generic [ref=e29]:
+          - paragraph [ref=e30]: Form Fields
+          - paragraph [ref=e31]: 13 (13 active)
+          - link "Manage →" [ref=e32] [cursor=pointer]:
+            - /url: http://localhost:8000/admin/form-fields
+        - generic [ref=e33]:
+          - paragraph [ref=e34]: Submissions
+          - paragraph [ref=e35]: "0"
+      - generic [ref=e36]:
+        - heading "Recent submissions" [level=2] [ref=e37]
+        - paragraph [ref=e39]: No submissions yet.

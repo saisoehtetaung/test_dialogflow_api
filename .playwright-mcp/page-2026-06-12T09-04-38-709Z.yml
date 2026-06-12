@@ -1,0 +1,176 @@
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - link "Laravel" [ref=e5] [cursor=pointer]:
+      - /url: http://localhost:8000/admin
+    - navigation [ref=e6]:
+      - link "Home" [ref=e7] [cursor=pointer]:
+        - /url: http://localhost:8000
+      - link "Dashboard" [ref=e8] [cursor=pointer]:
+        - /url: http://localhost:8000/admin
+      - link "Events" [ref=e9] [cursor=pointer]:
+        - /url: http://localhost:8000/admin/events
+      - link "Booths" [ref=e10] [cursor=pointer]:
+        - /url: http://localhost:8000/admin/booths
+      - link "Form Fields" [ref=e11] [cursor=pointer]:
+        - /url: http://localhost:8000/admin/form-fields
+      - link "Public registration ↗" [ref=e12] [cursor=pointer]:
+        - /url: http://localhost:8000/register
+  - generic [ref=e13]:
+    - banner [ref=e14]:
+      - heading "Form fields" [level=1] [ref=e15]
+      - generic [ref=e16]:
+        - link "Home" [ref=e17] [cursor=pointer]:
+          - /url: http://localhost:8000
+        - link "View public form ↗" [ref=e18] [cursor=pointer]:
+          - /url: http://localhost:8000/register
+        - button "Switch to light mode" [pressed] [ref=e19]:
+          - img [ref=e21]
+    - main [ref=e23]:
+      - generic [ref=e24]:
+        - paragraph [ref=e25]:
+          - text: Fields drive the public registration form. Drag-free ordering by editing the
+          - code [ref=e26]: order
+          - text: value.
+        - link "New field" [ref=e27] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/form-fields/create
+      - table [ref=e29]:
+        - rowgroup [ref=e30]:
+          - row "Order Label Name Type Required Active" [ref=e31]:
+            - columnheader "Order" [ref=e32]
+            - columnheader "Label" [ref=e33]
+            - columnheader "Name" [ref=e34]
+            - columnheader "Type" [ref=e35]
+            - columnheader "Required" [ref=e36]
+            - columnheader "Active" [ref=e37]
+            - columnheader [ref=e38]
+        - rowgroup [ref=e39]:
+          - row "10 Full Name full_name text Yes Yes Edit" [ref=e40]:
+            - cell "10" [ref=e41]
+            - cell "Full Name" [ref=e42]
+            - cell "full_name" [ref=e43]
+            - cell "text" [ref=e44]
+            - cell "Yes" [ref=e45]
+            - cell "Yes" [ref=e46]
+            - cell "Edit" [ref=e47]:
+              - link "Edit" [ref=e48] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/1/edit
+          - row "20 Company company text No Yes Edit" [ref=e49]:
+            - cell "20" [ref=e50]
+            - cell "Company" [ref=e51]
+            - cell "company" [ref=e52]
+            - cell "text" [ref=e53]
+            - cell "No" [ref=e54]
+            - cell "Yes" [ref=e55]
+            - cell "Edit" [ref=e56]:
+              - link "Edit" [ref=e57] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/2/edit
+          - row "30 Industry industry select No Yes Edit" [ref=e58]:
+            - cell "30" [ref=e59]
+            - cell "Industry" [ref=e60]
+            - cell "industry" [ref=e61]
+            - cell "select" [ref=e62]
+            - cell "No" [ref=e63]
+            - cell "Yes" [ref=e64]
+            - cell "Edit" [ref=e65]:
+              - link "Edit" [ref=e66] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/3/edit
+          - row "40 Department department text No Yes Edit" [ref=e67]:
+            - cell "40" [ref=e68]
+            - cell "Department" [ref=e69]
+            - cell "department" [ref=e70]
+            - cell "text" [ref=e71]
+            - cell "No" [ref=e72]
+            - cell "Yes" [ref=e73]
+            - cell "Edit" [ref=e74]:
+              - link "Edit" [ref=e75] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/4/edit
+          - row "50 Post post text No Yes Edit" [ref=e76]:
+            - cell "50" [ref=e77]
+            - cell "Post" [ref=e78]
+            - cell "post" [ref=e79]
+            - cell "text" [ref=e80]
+            - cell "No" [ref=e81]
+            - cell "Yes" [ref=e82]
+            - cell "Edit" [ref=e83]:
+              - link "Edit" [ref=e84] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/5/edit
+          - row "60 Post Code post_code text No Yes Edit" [ref=e85]:
+            - cell "60" [ref=e86]
+            - cell "Post Code" [ref=e87]
+            - cell "post_code" [ref=e88]
+            - cell "text" [ref=e89]
+            - cell "No" [ref=e90]
+            - cell "Yes" [ref=e91]
+            - cell "Edit" [ref=e92]:
+              - link "Edit" [ref=e93] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/6/edit
+          - row "70 Address address textarea No Yes Edit" [ref=e94]:
+            - cell "70" [ref=e95]
+            - cell "Address" [ref=e96]
+            - cell "address" [ref=e97]
+            - cell "textarea" [ref=e98]
+            - cell "No" [ref=e99]
+            - cell "Yes" [ref=e100]
+            - cell "Edit" [ref=e101]:
+              - link "Edit" [ref=e102] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/7/edit
+          - row "80 Phone Number phone_number tel No Yes Edit" [ref=e103]:
+            - cell "80" [ref=e104]
+            - cell "Phone Number" [ref=e105]
+            - cell "phone_number" [ref=e106]
+            - cell "tel" [ref=e107]
+            - cell "No" [ref=e108]
+            - cell "Yes" [ref=e109]
+            - cell "Edit" [ref=e110]:
+              - link "Edit" [ref=e111] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/8/edit
+          - row "90 Email email email Yes Yes Edit" [ref=e112]:
+            - cell "90" [ref=e113]
+            - cell "Email" [ref=e114]
+            - cell "email" [ref=e115]
+            - cell "email" [ref=e116]
+            - cell "Yes" [ref=e117]
+            - cell "Yes" [ref=e118]
+            - cell "Edit" [ref=e119]:
+              - link "Edit" [ref=e120] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/9/edit
+          - row "100 Password password password Yes Yes Edit" [ref=e121]:
+            - cell "100" [ref=e122]
+            - cell "Password" [ref=e123]
+            - cell "password" [ref=e124]
+            - cell "password" [ref=e125]
+            - cell "Yes" [ref=e126]
+            - cell "Yes" [ref=e127]
+            - cell "Edit" [ref=e128]:
+              - link "Edit" [ref=e129] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/10/edit
+          - row "110 Opt-out checkbox opt_out checkbox No Yes Edit" [ref=e130]:
+            - cell "110" [ref=e131]
+            - cell "Opt-out checkbox" [ref=e132]
+            - cell "opt_out" [ref=e133]
+            - cell "checkbox" [ref=e134]
+            - cell "No" [ref=e135]
+            - cell "Yes" [ref=e136]
+            - cell "Edit" [ref=e137]:
+              - link "Edit" [ref=e138] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/11/edit
+          - row "120 Category at Reception category select No Yes Edit" [ref=e139]:
+            - cell "120" [ref=e140]
+            - cell "Category at Reception" [ref=e141]
+            - cell "category" [ref=e142]
+            - cell "select" [ref=e143]
+            - cell "No" [ref=e144]
+            - cell "Yes" [ref=e145]
+            - cell "Edit" [ref=e146]:
+              - link "Edit" [ref=e147] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/12/edit
+          - row "130 Responsible Organization organization select No Yes Edit" [ref=e148]:
+            - cell "130" [ref=e149]
+            - cell "Responsible Organization" [ref=e150]
+            - cell "organization" [ref=e151]
+            - cell "select" [ref=e152]
+            - cell "No" [ref=e153]
+            - cell "Yes" [ref=e154]
+            - cell "Edit" [ref=e155]:
+              - link "Edit" [ref=e156] [cursor=pointer]:
+                - /url: http://localhost:8000/admin/form-fields/13/edit

@@ -1,0 +1,130 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "L Laravel" [ref=e5] [cursor=pointer]:
+        - /url: http://localhost:8000
+        - generic [ref=e6]: L
+        - text: Laravel
+      - navigation [ref=e7]:
+        - link "Dashboard" [ref=e8] [cursor=pointer]:
+          - /url: http://localhost:8000
+        - link "Form Fields" [ref=e9] [cursor=pointer]:
+          - /url: http://localhost:8000/admin/form-fields
+        - link "Register" [ref=e10] [cursor=pointer]:
+          - /url: http://localhost:8000/register
+        - button "Switch to dark mode" [ref=e11]:
+          - img [ref=e13]
+  - generic [ref=e16]:
+    - generic [ref=e17]:
+      - generic [ref=e19]:
+        - paragraph [ref=e20]: Registration
+        - heading "Tell us about you" [level=1] [ref=e21]
+        - paragraph [ref=e22]: Fill in the form below. Fields marked with * are required. The AI assistant on the right can help with any questions.
+      - generic [ref=e23]:
+        - generic [ref=e25]:
+          - generic [ref=e26]: Full Name *
+          - textbox "Full Name" [ref=e27]
+          - paragraph [ref=e28]: Your full name as it should appear on your badge. Must not be empty.
+        - generic [ref=e30]:
+          - generic [ref=e31]: Company
+          - textbox "Company" [ref=e32]
+          - paragraph [ref=e33]: The company you work for or represent. Can be left blank.
+        - generic [ref=e35]:
+          - generic [ref=e36]: Industry
+          - combobox "Industry" [ref=e37]:
+            - option "Select an option…" [selected]
+            - option "Exporters"
+            - option "Importers"
+            - option "Wholesalers"
+            - option "Department stores"
+            - option "Supermarkets/convenience stores"
+            - option "Other retailers (liquor stores, butcher shops, greengrocers, fishmongers, etc.)"
+            - option "Mail-order businesses"
+            - option "Restaurants"
+            - option "Hotels"
+            - option "Catering companies"
+            - option "Meat manufacturers"
+            - option "Agricultural product manufacturers"
+            - option "Seafood manufacturers"
+            - option "Liquor manufacturers"
+            - option "Food and beverage manufacturers"
+            - option "Other food manufacturers"
+            - option "Producers/agricultural cooperatives"
+            - option "Logistics/warehousing"
+            - option "Import/export support/consulting"
+            - option "Government agencies/local authorities/industry associations"
+            - option "Embassies/consulates"
+          - paragraph [ref=e38]: Select your industry from the predefined list.
+        - generic [ref=e40]:
+          - generic [ref=e41]: Department
+          - textbox "Department" [ref=e42]
+          - paragraph [ref=e43]: Your department within the company (e.g., "Sales", "Marketing", "IT").
+        - generic [ref=e45]:
+          - generic [ref=e46]: Post
+          - textbox "Post" [ref=e47]
+          - paragraph [ref=e48]: Your job title or position (e.g., "Manager", "Director", "Engineer").
+        - generic [ref=e50]:
+          - generic [ref=e51]: Post Code
+          - textbox "Post Code" [ref=e52]
+          - paragraph [ref=e53]: Your postal/ZIP code. Alphanumeric format accepted.
+        - generic [ref=e55]:
+          - generic [ref=e56]: Address
+          - textbox "Address" [ref=e57]
+          - paragraph [ref=e58]: Your mailing address. Can include street, city, state/province.
+        - generic [ref=e60]:
+          - generic [ref=e61]: Phone Number
+          - textbox "Phone Number" [ref=e62]
+          - paragraph [ref=e63]: Your contact phone number. Include country code if international.
+        - generic [ref=e65]:
+          - generic [ref=e66]: Email *
+          - textbox "Email" [ref=e67]
+          - paragraph [ref=e68]: Your email address for confirmation and updates.
+        - generic [ref=e70]:
+          - generic [ref=e71]: Password *
+          - textbox "Password" [ref=e72]
+          - paragraph [ref=e73]: Create a password for your registration. Must be at least 6 characters long.
+        - generic [ref=e75]:
+          - generic [ref=e76]: Opt-out checkbox
+          - generic [ref=e77]:
+            - checkbox "Opt-out checkbox Check this box if you do NOT wish to receive information about exhibitions, seminars, and related services via direct mail, email, etc." [ref=e78]
+            - generic [ref=e79]: Check this box if you do NOT wish to receive information about exhibitions, seminars, and related services via direct mail, email, etc.
+        - generic [ref=e81]:
+          - generic [ref=e82]: Category at Reception
+          - combobox "Category at Reception" [ref=e83]:
+            - option "Select an option…" [selected]
+            - option "Visitor"
+            - option "Exhibitor"
+            - option "Press"
+            - option "VIP"
+          - paragraph [ref=e84]: Select your application type from the dropdown list.
+        - generic [ref=e86]:
+          - generic [ref=e87]: Responsible Organization
+          - combobox "Responsible Organization" [ref=e88]:
+            - option "Select an option…" [selected]
+            - option "Organizer"
+            - option "Co-organizer"
+            - option "Sponsor"
+            - option "Partner"
+          - paragraph [ref=e89]: Select the responsible organization from the dropdown list.
+        - generic [ref=e90]:
+          - button "Reset" [ref=e91]
+          - button "Submit registration" [ref=e92]:
+            - img [ref=e93]
+            - text: Submit registration
+    - complementary [ref=e95]:
+      - generic [ref=e96]:
+        - generic [ref=e97]:
+          - generic [ref=e98]:
+            - generic [ref=e99]: AI
+            - generic [ref=e100]:
+              - heading "AI Assistant" [level=2] [ref=e101]
+              - paragraph [ref=e102]: Powered by Dialogflow CX
+          - button "Clear" [ref=e103]
+        - generic [ref=e105]:
+          - generic [ref=e106]: AI
+          - generic [ref=e107]: Hi! I can answer questions about the event and help you fill in the form. What would you like to know?
+        - generic [ref=e109]:
+          - textbox "Ask me anything…" [ref=e110]
+          - button "Send message" [ref=e111]:
+            - img [ref=e112]
+            - generic [ref=e114]: Send message
