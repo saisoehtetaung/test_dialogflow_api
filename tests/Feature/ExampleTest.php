@@ -1,8 +1,11 @@
 <?php
 
+use App\Models\Booth;
+use App\Models\Event;
+
 it('renders the home page with events and booths', function (): void {
-    $event = \App\Models\Event::factory()->create(['name' => 'Test Expo']);
-    \App\Models\Booth::factory()->for($event)->create(['code' => 'A-01', 'name' => 'Alpha Booth']);
+    $event = Event::factory()->create(['name' => 'Test Expo']);
+    Booth::factory()->for($event)->create(['code' => 'A-01', 'name' => 'Alpha Booth']);
 
     $this->get(route('home'))
         ->assertSuccessful()

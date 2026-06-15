@@ -84,6 +84,7 @@ class StoreRegistrationRequest extends FormRequest
         foreach (FormField::query()->active()->ordered()->get() as $field) {
             $attrs["data.{$field->name}"] = strtolower($field->label);
         }
+
         return $attrs;
     }
 

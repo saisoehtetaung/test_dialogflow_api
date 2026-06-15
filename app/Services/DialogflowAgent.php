@@ -2,8 +2,6 @@
 
 namespace App\Services;
 
-use Google\ApiCore\ApiException;
-use Google\ApiCore\ValidationException;
 use Google\Cloud\Dialogflow\Cx\V3\Client\SessionsClient;
 use Google\Cloud\Dialogflow\Cx\V3\DetectIntentRequest;
 use Google\Cloud\Dialogflow\Cx\V3\DetectIntentResponse;
@@ -67,6 +65,7 @@ class DialogflowAgent
         if ($this->isAbsolute($path)) {
             return $path;
         }
+
         return base_path($path);
     }
 

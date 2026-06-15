@@ -13,7 +13,13 @@
             ? Number(panel.dataset.submissionId)
             : null;
 
-        const storageKey = 'chat_session_id_' + mode;
+        // Scope the per-browser session id by submission when one is bound to
+        // the panel (interview mode). Without this every interview in the same
+        // browser would reuse the same session id, which leaks the previous
+        // submission's transcript into the next submission's chat and bleeds
+        // session memory into the Dialogflow agent.
+        const storageKey = 'chat_session_id_' + mode
+            + (submissionId ? '_' + submissionId : '');
         const list = panel.querySelector('[data-chat-messages]');
         const form = panel.querySelector('[data-chat-form]');
         const input = panel.querySelector('[data-chat-input]');
@@ -107,7 +113,12 @@
         // Optional: hydrate prior history
         async function loadHistory() {
             try {
-                const res = await fetch('/api/chat/history/' + encodeURIComponent(sessionId), {
+                const params = new URLSearchParams();
+                if (submissionId) params.set('submission_id', String(submissionId));
+                if (mode) params.set('mode', mode);
+                const qs = params.toString();
+                const res = await fetch('/api/chat/history/' + encodeURIComponent(sessionId)
+                    + (qs ? '?' + qs : ''), {
                     headers: { 'Accept': 'application/json' },
                 });
                 if (!res.ok) return;

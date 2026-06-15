@@ -13,15 +13,15 @@ use Mockery as M;
 
 function dfFakeResponse(string $reply, ?string $intentName = 'Greeting'): DetectIntentResponse
 {
-    $text = (new Text())->setText([$reply]);
-    $message = (new ResponseMessage())->setText($text);
+    $text = (new Text)->setText([$reply]);
+    $message = (new ResponseMessage)->setText($text);
 
-    $result = (new QueryResult())
+    $result = (new QueryResult)
         ->setResponseMessages([$message])
         ->setIntentDetectionConfidence(0.9)
-        ->setIntent((new Intent())->setDisplayName($intentName ?? ''));
+        ->setIntent((new Intent)->setDisplayName($intentName ?? ''));
 
-    return (new DetectIntentResponse())
+    return (new DetectIntentResponse)
         ->setQueryResult($result)
         ->setResponseId('r-1');
 }

@@ -6,11 +6,18 @@ use App\Enums\ChatRole;
 use App\Models\ChatMessage;
 use Google\ApiCore\ApiException;
 use Google\ApiCore\ValidationException;
+use Google\Auth\ApplicationDefaultCredentials;
 use Google\Cloud\Dialogflow\Cx\V3\Client\SessionsClient;
 use Google\Cloud\Dialogflow\Cx\V3\DetectIntentRequest;
 use Google\Cloud\Dialogflow\Cx\V3\QueryInput;
 use Google\Cloud\Dialogflow\Cx\V3\QueryParameters;
+use Google\Cloud\Dialogflow\Cx\V3\QueryResult;
+use Google\Cloud\Dialogflow\Cx\V3\ResponseMessage;
 use Google\Cloud\Dialogflow\Cx\V3\TextInput;
+use Google\Protobuf\Exception;
+use Google\Protobuf\NullValue;
+use Google\Protobuf\Struct;
+use Google\Protobuf\Value;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Throwable;
@@ -37,9 +44,10 @@ class DialogflowService
      */
     private function agentFor(string $mode): DialogflowAgent
     {
-        // If a default agent was injected (e.g. by tests) and the mode is the
-        // primary one, reuse it. Otherwise build a per-mode agent.
-        if ($mode !== 'interview' && $this->defaultAgent !== null) {
+        // If an agent was injected (e.g. by tests), reuse it for any mode so
+        // both the registration and interview chat paths can be mocked from
+        // a single test seam.
+        if ($this->defaultAgent !== null) {
             return $this->defaultAgent;
         }
 
@@ -102,21 +110,21 @@ class DialogflowService
                 $sessionId,
             );
 
-            $textInput = (new TextInput())
+            $textInput = (new TextInput)
                 ->setText($message);
 
-            $queryInput = (new QueryInput())
+            $queryInput = (new QueryInput)
                 ->setText($textInput)
                 ->setLanguageCode($agentConfig['language_code']);
 
-            $queryParams = (new QueryParameters())
+            $queryParams = (new QueryParameters)
                 ->setTimeZone((string) config('app.timezone'));
 
             if (filled($context)) {
                 $queryParams->setParameters($this->toStruct($context));
             }
 
-            $request = (new DetectIntentRequest())
+            $request = (new DetectIntentRequest)
                 ->setSession($sessionName)
                 ->setQueryInput($queryInput)
                 ->setQueryParams($queryParams);
@@ -157,7 +165,7 @@ class DialogflowService
                 'The AI assistant is temporarily unavailable (Dialogflow: '.$e->getStatus().').',
                 previous: $e,
             );
-        } catch (ValidationException|\Google\Protobuf\Exception $e) {
+        } catch (ValidationException|Exception $e) {
             Log::error('Dialogflow validation/protobuf error', [
                 'session_id' => $sessionId,
                 'message' => $e->getMessage(),
@@ -190,6 +198,7 @@ class DialogflowService
         if (! (bool) $cfg['agent_id']) {
             return false;
         }
+
         return $this->hasCredentials($cfg);
     }
 
@@ -213,7 +222,7 @@ class DialogflowService
         }
 
         try {
-            $creds = new \Google\Auth\ApplicationDefaultCredentials(getenv('GOOGLE_APPLICATION_CREDENTIALS') ?: null);
+            $creds = new ApplicationDefaultCredentials(getenv('GOOGLE_APPLICATION_CREDENTIALS') ?: null);
             $creds->fetchAccessToken();
         } catch (Throwable $e) {
             return 'ADC error: '.$e->getMessage();
@@ -225,10 +234,12 @@ class DialogflowService
     /**
      * @return array<int, array{role: string, content: string}>
      */
-    public function history(string $sessionId, int $limit = 50): array
+    public function history(string $sessionId, int $limit = 50, ?int $submissionId = null, ?string $mode = null): array
     {
         return ChatMessage::query()
             ->where('session_id', $sessionId)
+            ->when($submissionId !== null, fn ($q) => $q->where('submission_id', $submissionId))
+            ->when($mode !== null, fn ($q) => $q->where('mode', $mode))
             ->orderBy('id')
             ->limit($limit)
             ->get(['role', 'content'])
@@ -276,7 +287,8 @@ class DialogflowService
         }
 
         try {
-            $creds = new \Google\Auth\ApplicationDefaultCredentials();
+            $creds = new ApplicationDefaultCredentials;
+
             return $creds->fetchAccessToken() !== null;
         } catch (Throwable) {
             return false;
@@ -311,9 +323,9 @@ class DialogflowService
     /**
      * @param  array<string, mixed>  $data
      */
-    private function toStruct(array $data): \Google\Protobuf\Struct
+    private function toStruct(array $data): Struct
     {
-        $struct = new \Google\Protobuf\Struct();
+        $struct = new Struct;
         $fields = [];
         foreach ($data as $key => $value) {
             $fields[(string) $key] = $this->toValue($value);
@@ -323,9 +335,9 @@ class DialogflowService
         return $struct;
     }
 
-    private function toValue(mixed $value): \Google\Protobuf\Value
+    private function toValue(mixed $value): Value
     {
-        $v = new \Google\Protobuf\Value();
+        $v = new Value;
         if (is_array($value)) {
             $v->setStructValue($this->toStruct($value));
         } elseif (is_bool($value)) {
@@ -333,15 +345,16 @@ class DialogflowService
         } elseif (is_int($value) || is_float($value)) {
             $v->setNumberValue($value);
         } elseif ($value === null) {
-            $v->setNullValue(\Google\Protobuf\NullValue::NULL_VALUE);
+            $v->setNullValue(NullValue::NULL_VALUE);
         } else {
             $v->setStringValue((string) $value);
         }
+
         return $v;
     }
 
     /**
-     * @param  iterable<\Google\Cloud\Dialogflow\Cx\V3\ResponseMessage>  $messages
+     * @param  iterable<ResponseMessage>  $messages
      */
     private function extractReply(iterable $messages): string
     {
@@ -355,13 +368,14 @@ class DialogflowService
                 $parts[] = '['.json_encode($payload->getFields()).']';
             }
         }
+
         return trim(implode("\n", $parts));
     }
 
     /**
      * @return array<int, mixed>
      */
-    private function extractCitations(\Google\Cloud\Dialogflow\Cx\V3\QueryResult $result): array
+    private function extractCitations(QueryResult $result): array
     {
         $diag = $result->getDiagnosticInfo()?->getFields() ?? [];
         foreach (['data-store-citations', 'citations', 'matched-knowledge-corpus'] as $key) {
@@ -369,6 +383,7 @@ class DialogflowService
                 return [$diag[$key]];
             }
         }
+
         return [];
     }
 
